@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên Hệ - Chợ Đồ Cũ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lienhe.css">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div id="header">
+        <div class="nav">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="img/logo.png" alt="logo">
+                </a>
+            </div>
+            <div class="menu">
+                <ul>
+                    <li class="menu-item">
+                        <a href="index.html">Trang Chủ</a>
+                        <ul class="submenu">
+                            <li><a href="index.html#home-section">Sản Phẩm Nổi Bật</a></li>
+                            <li><a href="index.html#footer">Hỗ Trợ Khách Hàng</a></li>
+                            <li><a href="index.html#reliability-section">Giới Thiệu</a></li>
+                        </ul>
+                    </li>
+                    <li class="menu-item">
+                        <a href="index.html#product-section">Sản Phẩm</a>
+                        <ul class="submenu">
+                            <li><a href="products.html?brand=asus">Asus & ROG</a></li>
+                            <li><a href="products.html?brand=lenovo">Lenovo</a></li>
+                            <li><a href="products.html?brand=msi">MSI</a></li>
+                        </ul>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#">Liên Hệ</a>
+                        <ul class="submenu">
+                            <li><a href="lienhe.html?type=consulting">Tư Vấn</a></li>
+                            <li><a href="lienhe.html?type=email">Email</a></li>
+                            <li><a href="lienhe.html?type=phone">Điện Thoại</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="form">
+                <!-- Always visible cart icon -->
+                <div class="cart-dropdown-container">
+                    <i class="fas fa-shopping-cart icon-cart" id="cart-icon"></i> 
+                    <div class="cart-dropdown-menu" id="cart-dropdown-menu" style="display: none;">
+                        <h3 class="cart-dropdown-title"><i class="fas fa-shopping-bag"></i> Giỏ hàng</h3>
+                        
+                        <div class="cart-items-container">
+                            </div>
+                        
+                        <div class="cart-summary">
+                            <p>Tổng cộng: <span id="cart-total">0đ</span></p>
+                            <button class="btn-checkout-all">Thanh toán</button>
+                            <a href="cart.html" class="btn-view-cart">Xem Giỏ Hàng</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="logged-out-nav">
+                    <button class="btn login" type="button"><a href="login.html">Đăng nhập</a></button>
+                    <button class="btn signup" type="button"><a href="signup.html">Đăng ký</a></button>
+                </div>
+
+                <div id="logged-in-nav" style="display: none;">
+                    <div class="user-menu-container">
+                        <i class="fas fa-user-circle user-icon"></i>
+                        <ul class="sub-menu">
+                            <li><a href="profile.html?tab=info">Thông tin</a></li>
+                            <li><a href="profile.html?tab=orders">Đơn hàng</a></li>
+                            <li><a href="#" id="logout-link">Đăng xuất</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="content">
+        <div class="contact-page-container">
+            <h1 class="page-title">Liên Hệ Với Chúng Tôi</h1>
+
+            <div class="contact-content">
+                <!-- Phần thông tin liên hệ -->
+                <div class="contact-info-section">
+                    <h2>Thông Tin Liên Hệ</h2>
+                    
+                    <div class="info-box">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Địa Chỉ</h3>
+                            <p>02 Võ Oanh, Phường 25, Q. Bình Thạnh, TP.HCM</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Điện Thoại</h3>
+                            <p><a href="tel:0392587154">0392587154</a></p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p><a href="mailto:nambt7902@gmail.com">nambt7902@gmail.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3>Giờ Làm Việc</h3>
+                            <p>Thứ Hai - Thứ Sáu: 9:00 - 18:00</p>
+                            <p>Thứ Bảy: 10:00 - 17:00</p>
+                            <p>Chủ Nhật: Đóng cửa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phần form liên hệ -->
+                <div class="contact-form-section">
+                    <h2 id="form-title">Gửi Tin Nhắn Cho Chúng Tôi</h2>
+                    
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Họ và Tên *</label>
+                            <input type="text" id="name" name="name" placeholder="Nhập họ và tên" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" placeholder="Nhập email của bạn" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Điện Thoại *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Nhập số điện thoại" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Chủ Đề *</label>
+                            <input type="text" id="subject" name="subject" placeholder="Nhập chủ đề liên hệ" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Nội Dung *</label>
+                            <textarea id="message" name="message" placeholder="Nhập nội dung tin nhắn..." rows="6" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Gửi Tin Nhắn</button>
+                    </form>
+
+                    <div id="success-message" class="success-message" style="display: none;">
+                        <i class="fas fa-check-circle"></i>
+                        <p>Cảm ơn bạn! Chúng tôi đã nhận được tin nhắn của bạn.</p>
+                        <p>Chúng tôi sẽ phản hồi sớm nhất có thể.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar-overlay"></div>
+    <div class="sidebar-menu">
+        <h3>DANH MỤC</h3>
+        
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Loại Sản Phẩm</div>
+            <a href="products.html?brand=asus">Asus & ROG</a>
+            <a href="products.html?brand=lenovo">Lenovo</a>
+            <a href="products.html?brand=msi">MSI</a>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Trạng Thái Sản Phẩm</div>
+            <a href="products.html?brand=asus">Sản Phẩm Mới</a>
+            <a href="oldproducts.html">Sản Phẩm Cũ</a>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Chương Trình Khác</div>
+            <a href="lienhe.html?type=consulting">Đổi Mới</a>
+            <a href="lienhe.html?type=email">Trả Góp</a>
+            <a href="lienhe.html?type=phone">Bảo Hành</a>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-promo">
+                <div class="promo-badge">HOT DEAL</div>
+                <p>Giảm giá lên đến <strong>30%</strong> cho các sản phẩm cũ</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Toggle Button (Mobile) -->
+    <button class="sidebar-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div id="footer">
+        <div class="footer-container">
+            <div class="footer-col about">
+                <h3>CHỢ ĐỒ CŨ</h3>
+                <p>Nơi bạn có thể tìm thấy các sản phẩm công nghệ đã qua sử dụng với chất lượng và độ tin cậy cao nhất. Sứ mệnh của chúng tôi là mang lại giá trị bền vững cho khách hàng.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col links">
+                <h4>Hỗ trợ khách hàng</h4>
+                <ul>
+                    <li><a href="#">Hướng dẫn mua hàng</a></li>
+                    <li><a href="#">Chính sách bảo hành</a></li>
+                    <li><a href="#">Câu hỏi thường gặp</a></li>
+                    <li><a href="#">Chính sách đổi trả</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col links">
+                <h4>Về chúng tôi</h4>
+                <ul>
+                    <li><a href="#">Giới thiệu</a></li>
+                    <li><a href="#">Tuyển dụng</a></li>
+                    <li><a href="#">Tin tức</a></li>
+                    <li><a href="#">Sơ đồ trang</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact-info">
+                <h4>Liên hệ</h4>
+                <p><strong>Địa chỉ:</strong> 02 Võ Oanh, Phường 25, Q. Bình Thạnh, TP.HCM</p>
+                <p><strong>Điện thoại:</strong> 0392587154</p>
+                <p><strong>Email:</strong> nambt7902@gmail.com</p>
+            </div>
+        </div>
+
+        <div class="footer-copyright">
+            <p>&copy; 2025 Chợ Đồ Cũ. All Rights Reserved.</p>
+        </div>
+    </div>
+
+    <script src="lienhe.js" defer></script>
+    <script src="status.js" defer></script>
+    <script src="cart.js" defer></script>
+    <script src="sidebar.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add error handler to all images
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.addEventListener('error', function() {
+                    this.src = 'img/logo.png';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

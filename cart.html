@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cart-page.css">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div id="header">
+        <div class="nav">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="img/logo.png" alt="logo">
+                </a>
+            </div>
+            <div class="menu">
+                <ul>
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="index.html#product-section">Sản Phẩm</a></li>
+                    <li><a href="index.html#footer">Liên Hệ</a></li>
+                </ul>
+            </div>
+            
+            <div class="form">
+                <!-- Always visible cart icon -->
+                <div class="cart-dropdown-container">
+                    <i class="fas fa-shopping-cart icon-cart" id="cart-icon"></i> 
+                    <div class="cart-dropdown-menu" id="cart-dropdown-menu" style="display: none;">
+                        <h3 class="cart-dropdown-title"><i class="fas fa-shopping-bag"></i> Giỏ hàng</h3>
+                        
+                        <div class="cart-items-container">
+                            </div>
+                        
+                        <div class="cart-summary">
+                            <p>Tổng cộng: <span id="cart-total">0đ</span></p>
+                            <button class="btn-checkout-all">Thanh toán</button>
+                            <a href="cart.html" class="btn-view-cart">Xem Giỏ Hàng</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="logged-out-nav">
+                    <button class="btn login" type="button"><a href="login.html">Đăng nhập</a></button>
+                    <button class="btn signup" type="button"><a href="signup.html">Đăng ký</a></button>
+                </div>
+
+                <div id="logged-in-nav" style="display: none;">
+                    <div class="user-menu-container">
+                        <i class="fas fa-user-circle user-icon"></i>
+                        <ul class="sub-menu">
+                            <li><a href="profile.html?tab=info">Thông tin</a></li>
+                            <li><a href="profile.html?tab=orders">Đơn hàng</a></li>
+                            <li><a href="#" id="logout-link">Đăng xuất</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="content">
+        <div class="cart-page-container">
+            <h1 class="page-title">Giỏ Hàng</h1>
+
+            <div class="cart-content">
+                <!-- Cột bên trái: Danh sách sản phẩm -->
+                <div class="cart-items-section">
+                    <div class="cart-header">
+                        <label class="select-all-container">
+                            <input type="checkbox" id="select-all" class="select-all-checkbox">
+                            <span>Chọn tất cả</span>
+                        </label>
+                        <button id="delete-selected-btn" class="btn-action btn-delete">Xóa sản phẩm được chọn</button>
+                    </div>
+
+                    <div class="cart-items-list" id="cart-items-list">
+                        <!-- Sản phẩm sẽ được thêm vào đây -->
+                    </div>
+
+                    <div id="empty-cart-message" class="empty-cart-message" style="display: none;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Giỏ hàng của bạn trống</p>
+                        <a href="index.html" class="btn btn-primary">Tiếp tục mua sắm</a>
+                    </div>
+                </div>
+
+                <!-- Cột bên phải: Tóm tắt đơn hàng -->
+                <div class="order-summary-section">
+                    <div class="summary-box">
+                        <h2>Tóm tắt đơn hàng</h2>
+
+                        <div class="summary-row">
+                            <span>Số sản phẩm được chọn:</span>
+                            <span id="selected-count">0</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Tổng tiền hàng:</span>
+                            <span id="subtotal">0đ</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Phí vận chuyển:</span>
+                            <span id="shipping-fee">0đ</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Giảm giá:</span>
+                            <span id="discount">0đ</span>
+                        </div>
+
+                        <div class="summary-row discount-input">
+                            <input type="text" id="coupon-code" placeholder="Nhập mã giảm giá" class="coupon-input">
+                            <button id="apply-coupon-btn" class="btn-action btn-small">Áp dụng</button>
+                        </div>
+
+                        <div class="summary-divider"></div>
+
+                        <div class="summary-row total">
+                            <strong>Tổng cộng:</strong>
+                            <strong id="total-price">0đ</strong>
+                        </div>
+
+                        <button id="checkout-btn" class="btn btn-primary btn-checkout" disabled>
+                            Thanh toán
+                        </button>
+
+                        <a href="index.html" class="btn btn-secondary">Tiếp tục mua sắm</a>
+                    </div>
+
+                    <div class="promo-box">
+                        <h3>Ưu đãi</h3>
+                        <div class="promo-item">
+                            <i class="fas fa-free-code-site"></i>
+                            <p>Miễn phí vận chuyển cho đơn hàng từ 10 triệu đồng</p>
+                        </div>
+                        <div class="promo-item">
+                            <i class="fas fa-gift"></i>
+                            <p>Trả góp 0% cho mọi sản phẩm</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar-overlay"></div>
+    <div class="sidebar-menu">
+        <h3>DANH MỤC</h3>
+        
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Loại Sản Phẩm</div>
+            <a href="products.html?brand=asus">Asus & ROG</a>
+            <a href="products.html?brand=lenovo">Lenovo</a>
+            <a href="products.html?brand=msi">MSI</a>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Trạng Thái Sản Phẩm</div>
+            <a href="products.html?brand=asus">Sản Phẩm Mới</a>
+            <a href="oldproducts.html">Sản Phẩm Cũ</a>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Chương Trình Khác</div>
+            <a href="lienhe.html?type=consulting">Đổi Mới</a>
+            <a href="lienhe.html?type=email">Trả Góp</a>
+            <a href="lienhe.html?type=phone">Bảo Hành</a>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-promo">
+                <div class="promo-badge">HOT DEAL</div>
+                <p>Giảm giá lên đến <strong>30%</strong> cho các sản phẩm cũ</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Toggle Button (Mobile) -->
+    <button class="sidebar-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div id="footer">
+        <div class="footer-container">
+            <div class="footer-col about">
+                <h3>CHỢ ĐỒ CŨ</h3>
+                <p>Nơi bạn có thể tìm thấy các sản phẩm công nghệ đã qua sử dụng với chất lượng và độ tin cậy cao nhất. Sứ mệnh của chúng tôi là mang lại giá trị bền vững cho khách hàng.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col links">
+                <h4>Hỗ trợ khách hàng</h4>
+                <ul>
+                    <li><a href="#">Hướng dẫn mua hàng</a></li>
+                    <li><a href="#">Chính sách bảo hành</a></li>
+                    <li><a href="#">Câu hỏi thường gặp</a></li>
+                    <li><a href="#">Chính sách đổi trả</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col links">
+                <h4>Về chúng tôi</h4>
+                <ul>
+                    <li><a href="#">Giới thiệu</a></li>
+                    <li><a href="#">Tuyển dụng</a></li>
+                    <li><a href="#">Tin tức</a></li>
+                    <li><a href="#">Sơ đồ trang</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact-info">
+                <h4>Liên hệ</h4>
+                <p><strong>Địa chỉ:</strong> 02 Võ Oanh, Phường 25, Q. Bình Thạnh, TP.HCM</p>
+                <p><strong>Điện thoại:</strong> 0392587154</p>
+                <p><strong>Email:</strong> nambt7902@gmail.com</p>
+            </div>
+        </div>
+
+        <div class="footer-copyright">
+            <p>&copy; 2025 Chợ Đồ Cũ. All Rights Reserved.</p>
+        </div>
+    </div>
+
+    <script src="cart.js" defer></script>
+    <script src="cart-page.js" defer></script>
+    <script src="status.js" defer></script>
+    <script src="sidebar.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add error handler to all images
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.addEventListener('error', function() {
+                    this.src = 'img/logo.png';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

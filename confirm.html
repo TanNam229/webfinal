@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xác nhận thông tin</title>
+    <link rel="stylesheet" href="confirm.css">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="confirm.js" defer></script>
+    <script src="sidebar.js" defer></script> 
+</head>
+<body>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar-overlay"></div>
+    <div class="sidebar-menu">
+        <h3>DANH MỤC</h3>
+        
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Loại Sản Phẩm</div>
+            <a href="products.html?brand=asus">Asus & ROG</a>
+            <a href="products.html?brand=lenovo">Lenovo</a>
+            <a href="products.html?brand=msi">MSI</a>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Trạng Thái Sản Phẩm</div>
+            <a href="products.html?brand=asus">Sản Phẩm Mới</a>
+            <a href="oldproducts.html">Sản Phẩm Cũ</a>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Chương Trình Khác</div>
+            <a href="lienhe.html?type=consulting">Đổi Mới</a>
+            <a href="lienhe.html?type=email">Trả Góp</a>
+            <a href="lienhe.html?type=phone">Bảo Hành</a>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-promo">
+                <div class="promo-badge">HOT DEAL</div>
+                <p>Giảm giá lên đến <strong>30%</strong> cho các sản phẩm cũ</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Toggle Button (Mobile) -->
+    <button class="sidebar-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="confirm-container">
+        <div class="confirm">
+            <h1>Xác nhận thông tin</h1>
+            
+            <div class="input-group">
+                <input type="text" placeholder="Tên" class="confirm-name">
+            </div>
+
+            <div class="input-group">
+                <input type="text" placeholder="Địa chỉ" class="confirm-address">
+            </div>
+
+            <div class="input-group">
+                <input type="tel" placeholder="Số điện thoại" class="confirm-phone">
+            </div>
+            
+            <div class="input-group">
+                <input type="email" placeholder="Email" class="confirm-email">
+            </div>
+
+            <button class="confirm-btn">Đồng ý và Giao hàng</button>
+        </div>
+    </div>
+    
+</body>
+</html>
